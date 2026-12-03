@@ -250,7 +250,7 @@ def get_scheduler(for_simulation=False) -> tuple[int, CoreScheduler]:
             detailers.EuclidDitherDetailer(per_night=per_night),
         ),
         detailers.BandNexp(bandname="u", nexp=u_nexp, exptime=u_exptime),
-        detailers.BandSortDetailer(),
+        detailers.BandSortGuessAheadDetailer(),
         detailers.LabelRegionsAndDDFs(),
         detailers.TruncatePreTwiDetailer(),
     ]
