@@ -14,7 +14,7 @@ from rubin_scheduler.scheduler.targetofo import gen_all_events
 from rubin_scheduler.scheduler.utils import ObservationArray
 from rubin_scheduler.utils import DEFAULT_NSIDE, mjd2dayobs
 
-from fbs_config import SURVEY_START_MJD, get_scheduler
+from fbs_config_det import SURVEY_START_MJD, get_scheduler
 
 # Be able to run offline. Maybe wrap so it checks and runs
 # if needed.
