@@ -1,4 +1,10 @@
 See if we can guess what filter we will want to end DDF sequences on.
 
+For 10 year sim:
+new detailer:  2075 stayed, 2913 swapped, 1811622 visits total
+baseline:   1752 stayed, 3208 swapped, 1813384 visits total
 
-For year 1, looks like this results in more filter changes. That's unfortunate. 
+
+So cuts down the number of filter swaps after DDF sequences slightly.
+
+But total number of filter swaps goes up. 
