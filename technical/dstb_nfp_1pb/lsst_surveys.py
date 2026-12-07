@@ -359,6 +359,7 @@ def standard_bf(
                     mult_factor=1,
                     mask_reward_below=0,
                     mask_above_count=1,
+                    mask_val=0.,
                 ),
                 footprint_count_weight / 2.0,
             )
@@ -374,6 +375,7 @@ def standard_bf(
                     mult_factor=1,
                     mask_reward_below=0,
                     mask_above_count=1,
+                    mask_val=0.,
                 ),
                 footprint_count_weight / 2.0,
             )
@@ -404,6 +406,7 @@ def standard_bf(
                     mult_factor=1,
                     mask_reward_below=0,
                     mask_above_count=1,
+                    mask_val=0.,
                 ),
                 footprint_count_weight,
             )

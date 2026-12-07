@@ -52,6 +52,7 @@ class FootprintCountBasisFunction(FootprintBasisFunction):
         mult_factor=3,
         mask_reward_below=-2,
         mask_above_count=7,
+        mask_val=np.nan
 
     ):
 
@@ -67,6 +68,7 @@ class FootprintCountBasisFunction(FootprintBasisFunction):
         self.mult_factor = mult_factor
         self.mask_reward_below = mask_reward_below
         self.mask_above_count = mask_above_count
+        self.mask_val = mask_val
 
     def __call__(self, conditions, indx=None):
 
@@ -76,9 +78,9 @@ class FootprintCountBasisFunction(FootprintBasisFunction):
 
         if self.mask_reward_below is not None:
             indx = np.where(result <= self.mask_reward_below)[0]
-            result[indx] = np.nan
+            result[indx] = self.mask_val
         if self.mask_above_count is not None:
             indx = np.where(self.survey_features["N_obs"].feature >= self.mask_above_count)[0]
-            result[indx] = np.nan
+            result[indx] = self.mask_val
 
         return result
