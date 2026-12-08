@@ -289,11 +289,10 @@ def standard_bf(
     fp_one_py = copy.copy(footprints.footprints)
     # Anything that gets covered, set to 1
     fp_one_py[np.where(fp_one_py > 0)] = 1
-    try:
-        fpc = FootprintCount(footprints.footprint_list[0].mjd_start)
-    except:
-        fpc = FootprintCount(footprints.mjd_start)
-    fpc.footprints = fp_one_py
+
+    uni_footprint = {}
+    for i, bn in enumerate('ugrizy'):
+        uni_footprint[bn] = fp_one_py[i]
 
     if bandname2 is not None:
         bfs.append(
@@ -350,32 +349,26 @@ def standard_bf(
         )
         bfs.append(
             (
-                FootprintCountBasisFunction(
+                bf.NObsPerYearBasisFunction(
                     bandname=bandname,
-                    footprint=fpc,
-                    out_of_bounds_val=np.nan,
+                    footprint=uni_footprint[bandname],
                     nside=nside,
-                    seeing_fwhm_max=seeing_fwhm_max,
-                    mult_factor=1,
-                    mask_reward_below=0,
-                    mask_above_count=None,
-                    mask_val=0.,
+                    n_obs=1,
+                    season=365,
+                    night_max=3659,
                 ),
                 footprint_count_weight / 2.0,
             )
         )
         bfs.append(
             (
-                FootprintCountBasisFunction(
-                    bandname=bandname2,
-                    footprint=fpc,
-                    out_of_bounds_val=np.nan,
+                bf.NObsPerYearBasisFunction(
+                    bandname=bandname,
+                    footprint=uni_footprint[bandname],
                     nside=nside,
-                    seeing_fwhm_max=seeing_fwhm_max,
-                    mult_factor=1,
-                    mask_reward_below=0,
-                    mask_above_count=None,
-                    mask_val=0.,
+                    n_obs=1,
+                    season=365,
+                    night_max=3659,
                 ),
                 footprint_count_weight / 2.0,
             )
@@ -397,16 +390,13 @@ def standard_bf(
 
         bfs.append(
             (
-                FootprintCountBasisFunction(
+                bf.NObsPerYearBasisFunction(
                     bandname=bandname,
-                    footprint=fpc,
-                    out_of_bounds_val=np.nan,
+                    footprint=uni_footprint[bandname],
                     nside=nside,
-                    seeing_fwhm_max=seeing_fwhm_max,
-                    mult_factor=1,
-                    mask_reward_below=0,
-                    mask_above_count=None,
-                    mask_val=0.,
+                    n_obs=1,
+                    season=365,
+                    night_max=3659,
                 ),
                 footprint_count_weight,
             )
