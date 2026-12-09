@@ -51,7 +51,7 @@ from rubin_scheduler.utils import DEFAULT_NSIDE, Site, hpid2_ra_dec
 
 from survey_start import SURVEY_START_MJD
 from desi_utils import make_desi_footprints, make_desi_footprints_for_y1_per_band
-from by_count_utils import FootprintCount, FootprintCountBasisFunction
+from by_count_utils import DriveNObsPerSeason
 
 # Set up values to use as kwarg defaults.
 NEXP = 1
@@ -349,26 +349,24 @@ def standard_bf(
         )
         bfs.append(
             (
-                bf.NObsPerYearBasisFunction(
+                DriveNObsPerSeason(
                     bandname=bandname,
                     footprint=uni_footprint[bandname],
                     nside=nside,
                     n_obs=1,
-                    season=365,
-                    night_max=3659,
+                    mjd_start=SURVEY_START_MJD
                 ),
                 footprint_count_weight / 2.0,
             )
         )
         bfs.append(
             (
-                bf.NObsPerYearBasisFunction(
-                    bandname=bandname,
+                DriveNObsPerSeason(
+                    bandname=bandname2,
                     footprint=uni_footprint[bandname],
                     nside=nside,
                     n_obs=1,
-                    season=365,
-                    night_max=3659,
+                    mjd_start=SURVEY_START_MJD
                 ),
                 footprint_count_weight / 2.0,
             )
@@ -390,13 +388,12 @@ def standard_bf(
 
         bfs.append(
             (
-                bf.NObsPerYearBasisFunction(
+                DriveNObsPerSeason(
                     bandname=bandname,
                     footprint=uni_footprint[bandname],
                     nside=nside,
                     n_obs=1,
-                    season=365,
-                    night_max=3659,
+                    mjd_start=SURVEY_START_MJD
                 ),
                 footprint_count_weight,
             )

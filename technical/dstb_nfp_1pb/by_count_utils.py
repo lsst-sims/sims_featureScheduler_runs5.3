@@ -1,7 +1,9 @@
 import numpy as np
-from rubin_scheduler.scheduler.utils import Footprint
-from rubin_scheduler.scheduler.basis_functions import FootprintBasisFunction
-from rubin_scheduler.utils import DEFAULT_NSIDE
+import healpy as hp
+from rubin_scheduler.scheduler.utils import Footprint, IntRounded
+from rubin_scheduler.scheduler.basis_functions import FootprintBasisFunction, BaseBasisFunction
+from rubin_scheduler.utils import DEFAULT_NSIDE, SURVEY_START_MJD
+import rubin_scheduler.scheduler.features as features
 
 
 class FootprintCount(Footprint):
@@ -18,6 +20,61 @@ class FootprintCount(Footprint):
             norm_coverage = self.step_func(t_elapsed, self.phase)
             norm_coverage -= self.zero
             self.current_footprints = self.footprints * norm_coverage
+
+
+class DriveNObsPerSeason(BaseBasisFunction):
+    """
+    """
+    def __init__(
+        self,
+        bandname="r",
+        nside=DEFAULT_NSIDE,
+        footprint=None,
+        n_obs=1,
+        season_start_hour=-4.0,
+        season_end_hour=2.0,
+        mjd_start=SURVEY_START_MJD,
+    ):
+
+        super(DriveNObsPerSeason, self).__init__(nside=nside, bandname=bandname)
+        self.footprint = footprint
+        self.n_obs = n_obs
+        self.season_start_hour = (season_start_hour) * np.pi / 12.0  # To radians
+        self.season_end_hour = season_end_hour * np.pi / 12.0  # To radians
+
+        self.survey_features["n_in_season"] = features.NObservationsCurrentSeason(
+            nside=nside, bandname=bandname, mjd_start=mjd_start
+        )
+        self.result = np.zeros(hp.nside2npix(nside), dtype=float)
+        if footprint is not None:
+            self.out_footprint = np.where((footprint == 0) | np.isnan(footprint))
+        else:
+            self.out_footprint = []
+
+    def __call__(self, conditions, indx=None):
+        result = self.result.copy()
+        result += self.n_obs
+        result -= self.survey_features["n_in_season"].feature
+        # let's ramp up the weight depending on how far into the
+        # observing season the healpix is
+        mid_season_ra = (conditions.sun_ra + np.pi) % (2.0 * np.pi)
+        # relative RA
+        relative_ra = (conditions.ra - mid_season_ra) % (2.0 * np.pi)
+        relative_ra = (self.season_end_hour - relative_ra) % (2.0 * np.pi)
+        # ok, now
+        relative_ra[
+            np.where(IntRounded(relative_ra) > IntRounded(self.season_end_hour - self.season_start_hour))
+        ] = 0
+
+        weight = relative_ra / (self.season_end_hour - self.season_start_hour)
+        result *= weight
+
+        # Never needs to go negative
+        result[np.where(result < 0)] = 0
+
+        # mask off anything outside the footprint
+        result[self.out_footprint] = 0
+        return result
 
 
 class FootprintCountBasisFunction(FootprintBasisFunction):
