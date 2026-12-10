@@ -13,7 +13,7 @@
 #SBATCH --mem-per-cpu=40g
 #
 #SBATCH --time=3-14:10:00
-#SBATCH --chdir=/sdf/data/rubin/shared/fbs_sims/sims_featureScheduler_runs5.3/baseline
+#SBATCH --chdir=/sdf/data/rubin/shared/fbs_sims/sims_featureScheduler_runs5.3/technical/onepbpy
 #SBATCH --mail-user=yoachim@uw.edu
 #
 ##turn on e-mail notification
