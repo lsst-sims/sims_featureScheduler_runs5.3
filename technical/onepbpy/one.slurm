@@ -26,7 +26,7 @@ conda activate rubin14
 export OPENBLAS_NUM_THREADS=1
 
 
-cat one.sh | parallel -j 3
+cat one.sh | parallel -j 5
 
 # rm maf.sh
 #  
