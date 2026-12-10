@@ -51,7 +51,7 @@ from rubin_scheduler.utils import DEFAULT_NSIDE, Site, hpid2_ra_dec
 
 from survey_start import SURVEY_START_MJD
 from desi_utils import make_desi_footprints, make_desi_footprints_for_y1_per_band
-from by_count_utils import DriveNObsPerSeason
+from by_count_utils import FootprintCountNBasisFunction, FootprintCount
 
 # Set up values to use as kwarg defaults.
 NEXP = 1
@@ -294,6 +294,14 @@ def standard_bf(
     for i, bn in enumerate('ugrizy'):
         uni_footprint[bn] = fp_one_py[i]
 
+    try:
+        mjd_start = footprints.footprint_list[0].mjd_start
+    except AttributeError:
+        mjd_start = footprints.mjd_start
+    fpc = FootprintCount(mjd_start)
+    for band in uni_footprint:
+        fpc.set_footprint(band, uni_footprint[band])
+
     if bandname2 is not None:
         bfs.append(
             (
@@ -349,24 +357,22 @@ def standard_bf(
         )
         bfs.append(
             (
-                DriveNObsPerSeason(
+                FootprintCountNBasisFunction(
                     bandname=bandname,
-                    footprint=uni_footprint[bandname],
+                    footprint=fpc,
                     nside=nside,
-                    n_obs=1,
-                    mjd_start=SURVEY_START_MJD
+                    n_per_season=1,
                 ),
                 footprint_count_weight / 2.0,
             )
         )
         bfs.append(
             (
-                DriveNObsPerSeason(
+                FootprintCountNBasisFunction(
                     bandname=bandname2,
-                    footprint=uni_footprint[bandname],
+                    footprint=fpc,
                     nside=nside,
-                    n_obs=1,
-                    mjd_start=SURVEY_START_MJD
+                    n_per_season=1,
                 ),
                 footprint_count_weight / 2.0,
             )
@@ -388,12 +394,11 @@ def standard_bf(
 
         bfs.append(
             (
-                DriveNObsPerSeason(
+                FootprintCountNBasisFunction(
                     bandname=bandname,
-                    footprint=uni_footprint[bandname],
+                    footprint=fpc,
                     nside=nside,
-                    n_obs=1,
-                    mjd_start=SURVEY_START_MJD
+                    n_per_season=1,
                 ),
                 footprint_count_weight,
             )
