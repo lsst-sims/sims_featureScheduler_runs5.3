@@ -8,3 +8,6 @@ baseline:   1752 stayed, 3208 swapped, 1813384 visits total
 So cuts down the number of filter swaps after DDF sequences slightly.
 
 But total number of filter swaps goes up. 
+
+try running the baseline with stayband weight turned up to 20
+
