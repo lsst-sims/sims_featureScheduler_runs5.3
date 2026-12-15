@@ -8,7 +8,7 @@
 #SBATCH --error=output-%j.txt
 #
 #SBATCH --nodes=1                       # Number of nodes
-#SBATCH --ntasks=3
+#SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem-per-cpu=40g
 #
@@ -26,7 +26,7 @@ conda activate rubin14
 export OPENBLAS_NUM_THREADS=1
 
 
-cat template_v.sh | parallel -j 3
+cat template_v.sh | parallel -j 1
 
 # rm maf.sh
 #  
