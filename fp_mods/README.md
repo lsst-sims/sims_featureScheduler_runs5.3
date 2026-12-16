@@ -11,6 +11,7 @@ https://github.com/knutago/footprint-taskforce/blob/main/footprint_GPmod_nside64
 
 For the refinements
 
-Refine1--adding a northern extension to the bulgy to overlap with Roman
+Refine1--adding a northern extension to the bulgy to overlap with Roman to fp_mod_9
 Refine2--like Refine1, doing a small decrease in the bulgy r-band
 Refine3--like Refine1, with a larer r-band bulge decrease
+Refine4--Adding northern extension to the bulgy to overlap with Roman to mod 10 

@@ -14,7 +14,7 @@ from rubin_scheduler.scheduler.targetofo import gen_all_events
 from rubin_scheduler.scheduler.utils import ObservationArray, CurrentAreaMap
 from rubin_scheduler.utils import DEFAULT_NSIDE, mjd2dayobs
 
-from refinements_fp import Refine1, Refine2, Refine3
+from refinements_fp import Refine1, Refine2, Refine3, Refine4
 
 from fbs_config import SURVEY_START_MJD, get_scheduler
 
@@ -192,6 +192,8 @@ if __name__ == "__main__":
         sky = Refine2(nside=nside)
     elif args.fp_num == 3:
         sky = Refine3(nside=nside)
+    elif args.fp_num == 4:
+        sky = Refine4(nside=nside)
 
     nside, scheduler = get_scheduler(for_simulation=True, fp_obj=sky)
 
