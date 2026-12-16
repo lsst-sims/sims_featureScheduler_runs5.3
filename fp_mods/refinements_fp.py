@@ -308,9 +308,9 @@ class Refine4(FootprintMod10):
         in_bridge[good] = 1
 
         # Fill in the silly little hole
-        hole_indx = np.where((self.ra > 280) & (self.ra < 300) &
-                             (self.dec > -50) & (self.dec < -25))[0]
-        in_bridge[hole_indx] = 1
+       # hole_indx = np.where((self.ra > 280) & (self.ra < 300) &
+       #                      (self.dec > -50) & (self.dec < -25))[0]
+       # in_bridge[hole_indx] = 1
 
         # Add dec less than dec max
         indx = np.where((in_bridge > 0) & (self.pix_labels == ""))
