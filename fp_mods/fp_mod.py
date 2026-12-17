@@ -188,7 +188,7 @@ if __name__ == "__main__":
     out_dir = args.out_dir
     fileroot, extra_info = set_run_info(
         dbroot=dbroot,
-        file_end="%i_v5.3.6_" % args.fp_num,
+        file_end="%i_v5.3.7_" % args.fp_num,
         out_dir=out_dir,
     )
     years = np.round(args.survey_length / 365.25)
